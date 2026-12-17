@@ -1,2 +1,26 @@
 # yurisexOverwatch
-lets you change your FOV, viewmodel placement, toggle viewmodel visibility, toggle fog, speedometer, etc.. with winui3
+cool tool
+
+open source
+
+you'll like it
+
+feel free to use the source for anything 
+
+direct continuation to https://www.unknowncheats.me/forum/overwatch/756393-external-fov-changer.html
+
+many people used it, zero ban
+
+if you EVER get banned, this is not because of my tool. i am not responsible of ANY damage caused to/by you in any way.
+
+---
+
+to run it, you need Windows 10/11 (x64) and .NET 8 Desktop Runtime
+
+to build it, simply open yurisex.sln and build with Release / x64
+
+you can also use msbuild yurisex.sln /restore /p:Configuration=Release /p:Platform=x64
+
+---
+
+uses MIT License so make sure to give credits pls
