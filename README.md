@@ -14,6 +14,14 @@ many people used it, zero ban
 if you EVER get banned, this is not because of my tool. i am not responsible of ANY damage caused to/by you in any way.
 
 ---
+feature list:
++ fov changer 
++ fog disabler
++ viewmodel show/hide
++ viewmodel offset x/y/z/Yaw/Pitch/Roll
++ Speedometer
+
+---
 
 to run it, you need Windows 10/11 (x64) and .NET 8 Desktop Runtime
 
