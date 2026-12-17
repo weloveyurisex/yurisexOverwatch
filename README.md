@@ -19,7 +19,7 @@ feature list:
 + fog disabler
 + viewmodel show/hide
 + viewmodel offset x/y/z/Yaw/Pitch/Roll
-+ Speedometer
++ speedometer
 
 ---
 
