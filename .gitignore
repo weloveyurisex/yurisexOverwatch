@@ -1,0 +1,17 @@
+# Build outputs
+bin/
+obj/
+x64/
+.vs/
+*.user
+*.suo
+*.pdb
+
+# Runtime user config / profiles
+_autosave.ini
+_session.ini
+*.ini
+
+# OS / Editor
+.DS_Store
+Thumbs.db

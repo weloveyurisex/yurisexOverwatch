@@ -1,0 +1,384 @@
+<Window
+    x:Class="yurisex.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="yuri sex is the best">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="36"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Image x:Name="BgImage" Grid.RowSpan="2" Source="ms-appx:///Assets/bg_art.png" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.20" IsHitTestVisible="False"/>
+
+        <!-- Custom TitleBar -->
+        <Grid x:Name="AppTitleBar" Grid.Row="0" Padding="16,0">
+            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <FontIcon Glyph="&#xE768;" FontSize="14" Foreground="#38BDF8"/>
+                <TextBlock Text="yuri sex is the best" Style="{StaticResource CaptionTextBlockStyle}" VerticalAlignment="Center" FontWeight="SemiBold"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Native WinUI 3 NavigationView -->
+        <NavigationView
+            x:Name="NavView"
+            Grid.Row="1"
+            IsBackButtonVisible="Collapsed"
+            IsSettingsVisible="False"
+            OpenPaneLength="210"
+            PaneDisplayMode="Left"
+            SelectionChanged="NavView_SelectionChanged">
+
+            <NavigationView.MenuItems>
+                <NavigationViewItem Content="Camera &amp; FOV" Tag="camera" IsSelected="True">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE722;"/>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="Viewmodel" Tag="viewmodel">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xF158;"/>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="Speedometer" Tag="speedo">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xEC4A;"/>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="Keybinds" Tag="keybinds">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE765;"/>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="Profiles" Tag="profiles">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE74E;"/>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="Settings" Tag="settings">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE713;"/>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.MenuItems>
+
+            <Grid Padding="28,18">
+                <!-- PAGE 1: Camera & FOV -->
+                <ScrollViewer x:Name="PageCamera" Visibility="Visible">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Camera &amp; FOV" Style="{StaticResource TitleTextBlockStyle}"/>
+                        <TextBlock Text="FOV, smoothing, and world toggles" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="0,0,0,8"/>
+
+                        <Border Padding="18,14" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                            <Grid>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Base Field of View" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="CvarStatusText" Text="CVars: Scanning..." FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Spacing="14" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                    <Slider x:Name="BaseFovSlider" Width="220" Minimum="60" Maximum="160" Value="103" StepFrequency="0.5" ValueChanged="BaseFovSlider_ValueChanged"/>
+                                    <TextBlock x:Name="LiveFovText" Text="103.0°" FontSize="14" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorPrimaryBrush}" Width="52" TextAlignment="Right" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Padding="18,14" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                            <Grid>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Smooth FOV Transitions" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="SmoothSpeedLabel" Text="Smooth Speed: 15.0" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                    <Slider x:Name="SmoothSpeedSlider" Width="170" Minimum="1" Maximum="50" Value="15" ValueChanged="SmoothSpeedSlider_ValueChanged"/>
+                                    <ToggleSwitch x:Name="SmoothFovCheck" IsOn="True" OnContent="On" OffContent="Off" MinWidth="0"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Padding="18,14" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                            <Grid>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Hide Weapon Viewmodel" FontWeight="SemiBold"/>
+                                    <TextBlock Text="camera.FirstPersonNearZ" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                </StackPanel>
+                                <ToggleSwitch x:Name="HideVmCheck" HorizontalAlignment="Right" Toggled="HideVm_Toggled" MinWidth="0"/>
+                            </Grid>
+                        </Border>
+
+                        <Border Padding="18,14" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                            <Grid>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Disable World Fog" FontWeight="SemiBold"/>
+                                    <TextBlock Text="render.fogenabled" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                </StackPanel>
+                                <ToggleSwitch x:Name="DisableFogCheck" HorizontalAlignment="Right" Toggled="DisableFog_Toggled" MinWidth="0"/>
+                            </Grid>
+                        </Border>
+
+                        <Border Padding="18,14" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                            <Grid>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="CVar Scanner" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="FovPtrText" Text="Pointer: 0x0" FontSize="12" FontFamily="Consolas" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                </StackPanel>
+                                <Button Content="Re-Scan" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Right" Click="RescanCvars_Click"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- PAGE 2: Viewmodel -->
+                <ScrollViewer x:Name="PageViewmodel" Visibility="Collapsed">
+                    <StackPanel Spacing="12">
+                        <Grid>
+                            <StackPanel>
+                                <TextBlock Text="Viewmodel Offsets" Style="{StaticResource TitleTextBlockStyle}"/>
+                                <TextBlock Text="Weapon position and rotation" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                            </StackPanel>
+                            <Button Content="Reset All" HorizontalAlignment="Right" VerticalAlignment="Center" Click="ResetVm_Click"/>
+                        </Grid>
+
+                        <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                            <Grid ColumnSpacing="24">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Spacing="10">
+                                    <TextBlock x:Name="VmXLabel" Text="Offset X: 0.000"/>
+                                    <Slider x:Name="VmXSlider" Minimum="-1" Maximum="1" StepFrequency="0.005" Value="0" ValueChanged="VmSlider_Changed"/>
+                                    <TextBlock x:Name="VmYLabel" Text="Offset Y: 0.000"/>
+                                    <Slider x:Name="VmYSlider" Minimum="-1" Maximum="1" StepFrequency="0.005" Value="0" ValueChanged="VmSlider_Changed"/>
+                                    <TextBlock x:Name="VmZLabel" Text="Offset Z: 0.000"/>
+                                    <Slider x:Name="VmZSlider" Minimum="-1" Maximum="1" StepFrequency="0.005" Value="0" ValueChanged="VmSlider_Changed"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Spacing="10">
+                                    <TextBlock x:Name="VmYawLabel" Text="Yaw: 0.000"/>
+                                    <Slider x:Name="VmYawSlider" Minimum="-30" Maximum="30" StepFrequency="0.1" Value="0" ValueChanged="VmSlider_Changed"/>
+                                    <TextBlock x:Name="VmPitchLabel" Text="Pitch: 0.000"/>
+                                    <Slider x:Name="VmPitchSlider" Minimum="-30" Maximum="30" StepFrequency="0.1" Value="0" ValueChanged="VmSlider_Changed"/>
+                                    <TextBlock x:Name="VmRollLabel" Text="Roll: 0.000"/>
+                                    <Slider x:Name="VmRollSlider" Minimum="-30" Maximum="30" StepFrequency="0.1" Value="0" ValueChanged="VmSlider_Changed"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- PAGE 3: Speedometer -->
+                <ScrollViewer x:Name="PageSpeedo" Visibility="Collapsed">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Speedometer" Style="{StaticResource TitleTextBlockStyle}"/>
+                        <TextBlock Text="Overlay speed readout and graph" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="0,0,0,4"/>
+
+                        <Border Padding="18,14" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                            <Grid>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Show Overlay" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Draw speedometer over game" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                </StackPanel>
+                                <ToggleSwitch x:Name="SpeedoEnableCheck" IsOn="True" HorizontalAlignment="Right" MinWidth="0"/>
+                            </Grid>
+                        </Border>
+
+                        <Border Padding="18,14" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                            <Grid>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Graph &amp; Text" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Show or hide graph and text" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Right">
+                                    <ToggleSwitch x:Name="SpeedoGraphCheck" Header="Graph" IsOn="True" MinWidth="0"/>
+                                    <ToggleSwitch x:Name="SpeedoTextCheck" Header="Text" IsOn="False" MinWidth="0"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Padding="18,14" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                            <Grid>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Unlock Position &amp; Size" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Drag overlay to move or resize from bottom-right" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                </StackPanel>
+                                <ToggleSwitch x:Name="SpeedoDragCheck" HorizontalAlignment="Right" Toggled="SpeedoDrag_Toggled" MinWidth="0"/>
+                            </Grid>
+                        </Border>
+
+                        <Border Padding="18,14" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                            <Grid>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock x:Name="VpStatusText" Text="ViewMatrix: Scanning..." FontWeight="SemiBold"/>
+                                    <TextBlock Text="Needed for speed tracking" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                    <ProgressRing x:Name="VpProgressRing" Width="24" Height="24" IsActive="True"/>
+                                    <Button Content="Re-Scan Matrix" Style="{StaticResource AccentButtonStyle}" Click="RescanVp_Click"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Padding="18" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                            <StackPanel Spacing="12">
+                                <Grid>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="HUD Style &amp; Alignment" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="HudBoundsText" Text="Bounds: 1150, 1310 (260 × 95)" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                                        <Button Content="Center X" Click="CenterX_Click"/>
+                                        <Button Content="Center Y" Click="CenterY_Click"/>
+                                        <Button Content="Pick Color">
+                                            <Button.Flyout>
+                                                <Flyout>
+                                                    <StackPanel Spacing="10" Width="220">
+                                                        <TextBlock Text="Accent Color" FontWeight="SemiBold"/>
+                                                        <Grid ColumnSpacing="6" RowSpacing="6">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <Grid.RowDefinitions>
+                                                                <RowDefinition Height="28"/><RowDefinition Height="28"/><RowDefinition Height="28"/>
+                                                            </Grid.RowDefinitions>
+                                                            <Button Grid.Row="0" Grid.Column="0" HorizontalAlignment="Stretch" Background="#38BDF8" Tag="#38BDF8" Click="ColorSwatch_Click"/>
+                                                            <Button Grid.Row="0" Grid.Column="1" HorizontalAlignment="Stretch" Background="#0EA5E9" Tag="#0EA5E9" Click="ColorSwatch_Click"/>
+                                                            <Button Grid.Row="0" Grid.Column="2" HorizontalAlignment="Stretch" Background="#22C55E" Tag="#22C55E" Click="ColorSwatch_Click"/>
+                                                            <Button Grid.Row="0" Grid.Column="3" HorizontalAlignment="Stretch" Background="#10B981" Tag="#10B981" Click="ColorSwatch_Click"/>
+                                                            <Button Grid.Row="1" Grid.Column="0" HorizontalAlignment="Stretch" Background="#F59E0B" Tag="#F59E0B" Click="ColorSwatch_Click"/>
+                                                            <Button Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch" Background="#F97316" Tag="#F97316" Click="ColorSwatch_Click"/>
+                                                            <Button Grid.Row="1" Grid.Column="2" HorizontalAlignment="Stretch" Background="#F43F5E" Tag="#F43F5E" Click="ColorSwatch_Click"/>
+                                                            <Button Grid.Row="1" Grid.Column="3" HorizontalAlignment="Stretch" Background="#EC4899" Tag="#EC4899" Click="ColorSwatch_Click"/>
+                                                            <Button Grid.Row="2" Grid.Column="0" HorizontalAlignment="Stretch" Background="#A855F7" Tag="#A855F7" Click="ColorSwatch_Click"/>
+                                                            <Button Grid.Row="2" Grid.Column="1" HorizontalAlignment="Stretch" Background="#6366F1" Tag="#6366F1" Click="ColorSwatch_Click"/>
+                                                            <Button Grid.Row="2" Grid.Column="2" HorizontalAlignment="Stretch" Background="#FFFFFF" Tag="#FFFFFF" Click="ColorSwatch_Click"/>
+                                                            <Button Grid.Row="2" Grid.Column="3" HorizontalAlignment="Stretch" Background="#94A3B8" Tag="#94A3B8" Click="ColorSwatch_Click"/>
+                                                        </Grid>
+                                                        <Grid ColumnSpacing="8">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <TextBox x:Name="HexColorBox" Text="#FFFFFF" PlaceholderText="#RRGGBB"/>
+                                                            <Button Grid.Column="1" Content="Apply" Click="ApplyHexColor_Click"/>
+                                                        </Grid>
+                                                    </StackPanel>
+                                                </Flyout>
+                                            </Button.Flyout>
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+                                <Grid ColumnSpacing="20">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Spacing="8">
+                                        <TextBlock Text="Text Alignment"/>
+                                        <ComboBox x:Name="TextAlignCombo" SelectedIndex="0" HorizontalAlignment="Stretch">
+                                            <ComboBoxItem Content="Left"/>
+                                            <ComboBoxItem Content="Center"/>
+                                            <ComboBoxItem Content="Right"/>
+                                        </ComboBox>
+                                        <TextBlock x:Name="FontSizeLabel" Text="Font Size: 13 px"/>
+                                        <Slider x:Name="FontSizeSlider" Minimum="10" Maximum="26" Value="13" ValueChanged="SpeedoLayout_Changed"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Spacing="8">
+                                        <TextBlock x:Name="GraphMaxLabel" Text="Graph Max: 20.0 u"/>
+                                        <Slider x:Name="GraphMaxSlider" Minimum="5" Maximum="50" Value="20" ValueChanged="SpeedoLayout_Changed"/>
+                                        <TextBlock x:Name="EmaLabel" Text="Smoothing (EMA): 0.10"/>
+                                        <Slider x:Name="EmaSlider" Minimum="0.05" Maximum="1.0" StepFrequency="0.05" Value="0.10" ValueChanged="SpeedoLayout_Changed"/>
+                                        <TextBlock x:Name="BgAlphaLabel" Text="BG Opacity: 0.00"/>
+                                        <Slider x:Name="BgAlphaSlider" Minimum="0" Maximum="1" StepFrequency="0.05" Value="0" ValueChanged="SpeedoLayout_Changed"/>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- PAGE 4: Keybinds -->
+                <Grid x:Name="PageKeybinds" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid Margin="0,0,0,14">
+                        <StackPanel>
+                            <TextBlock Text="FOV Keybinds" Style="{StaticResource TitleTextBlockStyle}"/>
+                            <TextBlock Text="Hold or toggle custom FOV on key press" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        </StackPanel>
+                        <Button Content="+ Add Keybind" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Right" VerticalAlignment="Center" Click="AddKeybind_Click"/>
+                    </Grid>
+                    <ScrollViewer Grid.Row="1">
+                        <StackPanel x:Name="KeybindsPanel" Spacing="8"/>
+                    </ScrollViewer>
+                </Grid>
+
+                <!-- PAGE 5: Profiles -->
+                <Grid x:Name="PageProfiles" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Margin="0,0,0,14">
+                        <TextBlock Text="Profiles" Style="{StaticResource TitleTextBlockStyle}"/>
+                        <TextBlock Text="Save and load presets" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                    </StackPanel>
+                    <Grid Grid.Row="1" Margin="0,0,0,14" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="ProfileNameBox" Text="default" PlaceholderText="Profile name..."/>
+                        <Button Grid.Column="1" Content="Save Profile" Style="{StaticResource AccentButtonStyle}" Click="CreateProfile_Click"/>
+                    </Grid>
+                    <ScrollViewer Grid.Row="2">
+                        <StackPanel x:Name="ProfilesPanel" Spacing="8"/>
+                    </ScrollViewer>
+                </Grid>
+
+                <!-- PAGE 6: Settings -->
+                <ScrollViewer x:Name="PageSettings" Visibility="Collapsed">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Settings" Style="{StaticResource TitleTextBlockStyle}"/>
+                        <TextBlock Text="Refresh rate, startup scan, and reset" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="0,0,0,4"/>
+
+                        <Border Padding="18,14" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                            <Grid>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="HUD Refresh Rate" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Overlay update rate" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                </StackPanel>
+                                <ComboBox x:Name="RefreshRateCombo" SelectedIndex="0" HorizontalAlignment="Right" SelectionChanged="RefreshRate_Changed" Width="120">
+                                    <ComboBoxItem Content="30 Hz"/>
+                                    <ComboBoxItem Content="60 Hz"/>
+                                    <ComboBoxItem Content="120 Hz"/>
+                                </ComboBox>
+                            </Grid>
+                        </Border>
+
+                        <Border Padding="18,14" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                            <Grid>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Auto-Scan ViewMatrix" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Find ViewMatrix automatically when attached" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                </StackPanel>
+                                <ToggleSwitch x:Name="AutoScanVpCheck" IsOn="True" HorizontalAlignment="Right" MinWidth="0"/>
+                            </Grid>
+                        </Border>
+
+                        <Border Padding="18,14" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                            <Grid>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Reset Settings" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Clear saved config and restore defaults" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                </StackPanel>
+                                <Button Content="Reset All" HorizontalAlignment="Right" Click="ResetAll_Click"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </NavigationView>
+    </Grid>
+</Window>
