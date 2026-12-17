@@ -1,0 +1,30 @@
+{
+  "patterns": [
+    {
+      "name": "xor_then_add_v2",
+      "aob": "48 83 EC 28 48 8B 05 ?? ?? ?? ?? 48 B9 ?? ?? ?? ?? ?? ?? ?? ?? 48 33 C1 48 B9 ?? ?? ?? ?? ?? ?? ?? ?? 48 03 C8",
+      "disp_offset": 7,
+      "disp_next_offset": 11,
+      "xor_offset": 13,
+      "add_offset": 26,
+      "xor_first": true,
+      "off_p1": 32,
+      "off_p2": 72,
+      "off_proj": 176,
+      "off_view": 320
+    },
+    {
+      "name": "add_then_xor_v1",
+      "aob": "48 83 EC 28 48 B8 ?? ?? ?? ?? ?? ?? ?? ?? 48 B9 ?? ?? ?? ?? ?? ?? ?? ?? 48 03 0D ?? ?? ?? ?? 48 33 C8",
+      "disp_offset": 27,
+      "disp_next_offset": 31,
+      "xor_offset": 6,
+      "add_offset": 16,
+      "xor_first": false,
+      "off_p1": 32,
+      "off_p2": 72,
+      "off_proj": 176,
+      "off_view": 320
+    }
+  ]
+}
