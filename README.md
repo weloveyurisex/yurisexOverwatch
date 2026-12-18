@@ -7,7 +7,7 @@ you'll like it
 
 feel free to use the source for anything 
 
-direct continuation to https://www.unknowncheats.me/forum/overwatch/756393-external-fov-changer.html
+direct continuation of https://www.unknowncheats.me/forum/overwatch/756393-external-fov-changer.html
 
 many people used it, zero ban
 
